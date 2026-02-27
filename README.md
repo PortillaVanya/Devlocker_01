@@ -110,3 +110,4 @@ node scripts/qa.js
 - Si no hay Mongo disponible, el proyecto intenta usar Mongo en memoria para desarrollo:
   - Paquete: `mongodb-memory-server`
   - Configuración: [config/db.js](file:///c:/Users/Usuario/Desktop/Devlocker/config/db.js)
+Taller Elaborado Por: Vanya Catalina Portilla Y Andres Burbano 
