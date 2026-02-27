@@ -1,0 +1,190 @@
+openapi: 3.0.0
+paths:
+  /api/v1/snippets:
+    post:
+      summary: Crear snippet
+      tags: [Snippets]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewSnippet'
+      responses:
+        '201':
+          description: Creado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: '#/components/schemas/Snippet'
+        '400':
+          description: Datos inválidos
+        '401':
+          description: No autorizado
+    get:
+      summary: Listar snippets del usuario
+      tags: [Snippets]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Lista
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  count:
+                    type: integer
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Snippet'
+        '401':
+          description: No autorizado
+  /api/v1/snippets/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      summary: Obtener snippet
+      tags: [Snippets]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: '#/components/schemas/Snippet'
+        '404':
+          description: No encontrado
+        '401':
+          description: No autorizado
+    put:
+      summary: Actualizar snippet
+      tags: [Snippets]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSnippet'
+      responses:
+        '200':
+          description: Actualizado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: '#/components/schemas/Snippet'
+        '404':
+          description: No encontrado (muro de privacidad)
+        '401':
+          description: No autorizado
+    delete:
+      summary: Borrar snippet
+      tags: [Snippets]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Borrado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: object
+        '404':
+          description: No encontrado (muro de privacidad)
+        '401':
+          description: No autorizado
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Snippet:
+      type: object
+      properties:
+        _id:
+          type: string
+        user:
+          type: string
+        title:
+          type: string
+        language:
+          type: string
+          enum: [javascript, python, java, html, css, php, ruby, go, rust, csharp]
+        code:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    NewSnippet:
+      type: object
+      required: [title, language, code]
+      properties:
+        title:
+          type: string
+          example: Ejemplo
+        language:
+          type: string
+          example: javascript
+        code:
+          type: string
+          example: console.log('hola');
+        tags:
+          type: array
+          items:
+            type: string
+    UpdateSnippet:
+      type: object
+      properties:
+        title:
+          type: string
+        language:
+          type: string
+        code:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
